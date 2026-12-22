@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edures"
+version = "0.1.0"
+description = "Track online educational resources"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.scripts]
+edures = "edures.cli:main"
+
+[tool.setuptools]
+packages = ["edures"]
+
+[tool.setuptools.package-data]
+edures = ["schema.sql"]
