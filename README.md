@@ -64,6 +64,29 @@ The database file is ignored by Git. To version the catalog, commit a JSON
 export. `import` only adds records: it rejects the whole file if any URL is
 already cataloged.
 
+## Web front-end
+
+`docs/` is a static page for GitHub Pages that searches and filters the
+catalog. It reads `docs/catalog.json`, not the database, which is ignored by
+Git. To publish your changes:
+
+```sh
+python -m edures export > docs/catalog.json
+git add docs/catalog.json
+git commit -m "Update catalog"
+git push
+```
+
+`catalog.json` starts with the placeholder records. Exporting replaces the
+whole file with the contents of your database. On a new clone, load the
+published catalog first with `python -m edures import docs/catalog.json`.
+
+One-time setup: in the repository's **Settings > Pages**, choose **Deploy from
+a branch**, then branch `main` and folder `/docs`.
+
+To preview locally, run `python -m http.server -d docs` and open
+<http://localhost:8000>.
+
 ## Tests
 
 ```sh
