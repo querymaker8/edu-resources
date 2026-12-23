@@ -5,10 +5,9 @@ Needs Python 3.10 or later and no third-party packages to run.
 
 ## Quick start
 
-Run from the repository root:
+Run from the repository root. The included database has two placeholder records:
 
 ```sh
-python -m edures import sample_data.json   # placeholder records
 python -m edures list
 python -m edures show 1
 ```
@@ -40,8 +39,9 @@ python -m edures export > catalog.json
 ```
 
 `pip install .` also provides an `edures` command. The database is
-`resources.db` in the current directory; override it with `--db PATH`
-(before the command) or the `EDURES_DB` environment variable.
+`docs/resources.db` when the current directory has a `docs/` folder, and
+`resources.db` otherwise; override it with `--db PATH` (before the command) or
+the `EDURES_DB` environment variable.
 
 ## Data model
 
@@ -60,26 +60,28 @@ Matching on topic, author, type and license ignores ASCII letter case.
 Type and license are free text, so pick one spelling and stick to it
 (`CC BY 4.0` and `CC-BY-4.0` are treated as different).
 
-The database file is ignored by Git. To version the catalog, commit a JSON
-export. `import` only adds records: it rejects the whole file if any URL is
+Git tracks `docs/resources.db` and ignores other database files. `import` only
+adds records: it rejects the whole file if any URL is
 already cataloged.
 
 ## Web front-end
 
 `docs/` is a static page for GitHub Pages that searches and filters the
-catalog. It reads `docs/catalog.json`, not the database, which is ignored by
-Git. To publish your changes:
+catalog. It reads the SQLite database `docs/resources.db` directly in the
+browser, using [sql.js](https://github.com/sql-js/sql.js) 1.17.0 (included in
+`docs/vendor/`). To publish your changes:
 
 ```sh
-python -m edures export > docs/catalog.json
-git add docs/catalog.json
+git add docs/resources.db
 git commit -m "Update catalog"
 git push
 ```
 
-`catalog.json` starts with the placeholder records. Exporting replaces the
-whole file with the contents of your database. On a new clone, load the
-published catalog first with `python -m edures import docs/catalog.json`.
+Everything in the database is public once pushed. Git cannot merge two edited
+copies of a database, so pull before you make changes.
+
+`resources.db` starts with the placeholder records. If you already have a
+`resources.db` in the repository root, copy it over `docs/resources.db`.
 
 One-time setup: in the repository's **Settings > Pages**, choose **Deploy from
 a branch**, then branch `main` and folder `/docs`.

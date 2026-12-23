@@ -21,11 +21,17 @@ def _fields(parser, required):
     parser.add_argument("--description")
 
 
+def default_db():
+    """The published database when run from the repository, else a local one."""
+    return "docs/resources.db" if os.path.isdir("docs") else "resources.db"
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog="edures", description="Track online educational resources.")
-    parser.add_argument("--db", default=os.environ.get("EDURES_DB", "resources.db"),
-                        help="database file (default: $EDURES_DB or resources.db)")
+    parser.add_argument("--db", default=os.environ.get("EDURES_DB") or default_db(),
+                        help="database file (default: $EDURES_DB, else "
+                             "docs/resources.db if docs/ exists, else resources.db)")
     sub = parser.add_subparsers(dest="command", required=True)
 
     _fields(sub.add_parser("add", help="add a resource"), required=True)

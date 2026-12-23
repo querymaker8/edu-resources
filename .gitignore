@@ -1,6 +1,7 @@
 __pycache__/
 *.py[cod]
 *.db
+!docs/resources.db
 .venv/
 *.egg-info/
 build/
