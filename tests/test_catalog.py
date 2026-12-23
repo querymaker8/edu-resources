@@ -1,16 +1,23 @@
-import json
+import sqlite3
 import unittest
+from contextlib import closing
 from pathlib import Path
 
-from edures.models import Resource
 from edures.store import Store
 
-CATALOG = Path(__file__).parent.parent / "docs" / "catalog.json"
+DATABASE = Path(__file__).parent.parent / "docs" / "resources.db"
 
 
-class PublishedCatalogTests(unittest.TestCase):
-    def test_published_catalog_is_valid(self):
-        records = json.loads(CATALOG.read_text(encoding="utf-8"))
-        store = Store(":memory:")
-        self.addCleanup(store.close)
-        store.add_many([Resource(**record) for record in records])
+class PublishedDatabaseTests(unittest.TestCase):
+    def test_published_database_is_valid(self):
+        self.assertTrue(DATABASE.is_file())
+        uri = DATABASE.resolve().as_uri() + "?mode=ro"
+        with closing(sqlite3.connect(uri, uri=True)) as db:
+            self.assertEqual(db.execute("PRAGMA integrity_check").fetchone(), ("ok",))
+            self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
+        # Loading through Store re-validates every record.
+        copy = Store(":memory:")
+        self.addCleanup(copy.close)
+        with closing(sqlite3.connect(uri, uri=True)) as source:
+            source.backup(copy.db)
+        copy.search()
