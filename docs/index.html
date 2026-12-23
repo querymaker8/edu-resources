@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Educational resources</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Educational resources</h1>
+    <form id="filters" role="search">
+      <label class="wide">Search
+        <input type="search" name="text" placeholder="Title, author, topic or description">
+      </label>
+      <label>Topic <select name="topic"><option value="">All</option></select></label>
+      <label>Type <select name="type"><option value="">All</option></select></label>
+      <label>License <select name="license"><option value="">All</option></select></label>
+      <label>Solutions
+        <select name="solutions">
+          <option value="">Any</option>
+          <option value="true">With solutions</option>
+          <option value="false">Without solutions</option>
+        </select>
+      </label>
+      <button type="reset">Clear</button>
+    </form>
+    <p id="status" role="status">Loading…</p>
+    <ul id="results"></ul>
+    <noscript><p>This page needs JavaScript. The data is in <a href="catalog.json">catalog.json</a>.</p></noscript>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
