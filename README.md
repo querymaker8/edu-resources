@@ -5,7 +5,7 @@ Needs Python 3.10 or later and no third-party packages to run.
 
 ## Quick start
 
-Run from the repository root. The included database has two placeholder records:
+Run from the repository root. For example:
 
 ```sh
 python -m edures list
@@ -80,8 +80,8 @@ git push
 Everything in the database is public once pushed. Git cannot merge two edited
 copies of a database, so pull before you make changes.
 
-`resources.db` starts with the placeholder records. If you already have a
-`resources.db` in the repository root, copy it over `docs/resources.db`.
+If you have your own `resources.db` in the repository root, copy it over
+`docs/resources.db`.
 
 One-time setup: in the repository's **Settings > Pages**, choose **Deploy from
 a branch**, then branch `main` and folder `/docs`.
